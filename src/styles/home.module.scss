@@ -1,0 +1,407 @@
+@import "../utilities/variables";
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap');
+
+
+/*Section template*/
+.sectionB {
+  background-color: $background-dark;
+  color: $headline-dark;
+}
+.sectionW {
+  background-color: $background-light;
+  color: $headline-light;
+}
+
+
+
+/* --- Welcome Section --- */
+.welcomeSect .container {
+  height: 90vh;
+  display: grid;
+  justify-content: center;
+  align-items: center;
+
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr;
+  padding: 0 calc(1rem + 5vw) 0 calc(1rem + 5vw);
+}
+.welcomeSect .container div {
+  margin: 0 1vw 0 1vw;
+}
+
+/*--> Intro Picture*/
+.welcomeSect .imgContainer {
+  display: flex;
+  justify-content: center;
+  z-index: 0;
+}
+.welcomeSect .imgContainer img {
+  max-height: 350px;
+  max-width: 350px;
+  height: 55vw;
+  width: 55vw;
+  min-height: 100px;
+  min-width: 100px;
+
+  border: 5px solid $border-light;
+  object-fit: cover;
+  animation: fluctuate-border-radius 7s infinite alternate;
+  /* normal border-radius */
+  border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%;
+}
+@keyframes fluctuate-border-radius {
+  0% {
+    border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%;
+  }
+
+  25% {
+    border-radius: 55% 40% 54% 46% / 50% 46% 54% 50%;
+  }
+
+  50% {
+    border-radius: 53% 45% 51% 49% / 40% 57% 43% 60%;
+  }
+
+  75% {
+    border-radius: 49% 51% 44% 56% / 51% 47% 53% 49%;
+  }
+
+  100% {
+    border-radius: 53% 47% 45% 56% / 45% 47% 56% 55%;
+  }
+}
+
+/*-->  Self-introduction section */
+.welcomeIntro h2 {
+  margin: 0 0 1.5rem 0.5rem;
+  font-size: calc(33px + 0.8vw);
+}
+.welcomeIntro p {
+  margin: 0 0 1.5rem 0.5rem;
+  line-height: 1.5rem;
+  font-family: 'Roboto', sans-serif;
+  color: $paragraph-dark;
+  font-size: calc(12px + 0.4vw);
+}
+.welcomeIntro h2 .sup {
+  font-size: 1.5rem;
+}
+.welcomeIntro p .sup {
+  font-size: 0.5rem;
+}
+
+/*Social links below welcome section*/
+.social_links {
+  /*Spacing of the links*/
+  display: flex;
+  flex-direction: row;
+  justify-content: start;
+  column-gap: 1rem;
+}
+.social_links a {
+  display: inline-block;
+  height: 40px;
+  width: 40px;
+  background-color: $button-default;
+  text-align: center;
+  line-height: 40px;
+  border-radius: 50%;
+  color: $button-text-default;
+  text-decoration: none;
+
+  transition: all 0.5s ease;
+}
+.social_links a:hover {
+  color: $button-hover-text;
+  background-color: $button-hover;
+}
+
+
+
+
+/* --- About Me Section --- */
+
+.aboutMeSect .container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 2rem;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 0 calc(1rem + 5vw) 0 calc(1rem + 5vw);
+}
+
+.aboutMeSect .imgContainer {
+  display: flex;
+  justify-content: center;
+}
+
+.aboutMeSect .imgContainer img {
+  max-height: 350px;
+  max-width: 400px;
+  height: 55vw;
+  width: 55vw;
+  min-height: 200px;
+  min-width: 250px;
+
+  box-shadow: 0 0 25px 3px rgba(78, 78, 78, 0.8);
+  object-fit: cover;
+  border-radius: 5%;
+}
+
+.aboutMeSect h1 {
+  font-size: calc(10px + 1vw);
+  padding: 0 0 0.5rem 0;
+  color: $headline-other;
+  ;
+}
+
+.aboutMeSect h2 {
+  font-size: calc(17px + 1vw);
+  padding: 0 0 0.5rem 0;
+}
+
+.aboutMeSect p {
+  font-size: calc(10px + 0.5vw);
+  color: $paragraph-light;
+  font-weight: 400;
+}
+
+
+
+
+
+/* =========================
+   Project Section
+========================= */
+.projectSect .container {
+  display: flex;
+  flex-direction: column;
+  row-gap: 10vh;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 10vh;
+}
+
+/* Section Headings */
+.projectSect .sectHeading {
+  margin-top: 10%;
+  text-align: center;
+
+  h1 {
+    font-size: calc(10px + 1vw);
+    padding-bottom: 0.5rem;
+    color: $headline-other;
+  }
+
+  h2 {
+    font-size: calc(20px + 1vw);
+    padding-bottom: 0.5rem;
+  }
+}
+
+/* =========================
+   Project Cards
+========================= */
+
+/* Image Container */
+.imgCard {
+  width: 100%;       /* fills card width */
+  display: flex;
+  justify-content: center;
+}
+
+.imgCard img {
+  max-width: 100%;   /* never overflow card */
+  height: auto;
+  border-radius: 5px;
+  object-fit: cover; /* ensures aspect ratio is maintained */
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.projCard sup {
+  font-size: 1rem;
+}
+
+.projText {
+  width: 100%;
+  text-align: center; /* optional, can also be left */
+}
+
+.projText h1 {
+  font-size: calc(18px + 1vw);
+  margin-bottom: 0.5rem;
+}
+
+.projText p {
+  font-size: calc(0.6rem + 0.5vw);
+  color: $paragraph-light;
+  margin-bottom: 1rem;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.skills h4 {
+  background: rgba(255,255,255,0.05);
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  font-size: 0.8rem;
+}
+
+/* Portfolio Button */
+.projGallLink {
+  display: flex;
+  justify-content: center;
+
+  button {
+    padding: 1.5rem;
+    font-weight: bold;
+    background-color: $button-default;
+    border: none;
+    border-radius: 2px;
+    font-size: calc(15px + 1vw);
+    transition: all 0.3s;
+
+    &:hover {
+      background-color: $button-hover-other;
+      border-radius: 10px;
+    }
+
+    a {
+      text-decoration: none;
+      color: $button-text-default;
+    }
+  }
+}
+
+/* =========================
+   Carousel Styles
+========================= */
+.carouselContainer {
+  display: flex;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  gap: 1rem;
+
+  justify-content: center;
+}
+
+.cardsWrapper {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+
+.cardsWrapper::-webkit-scrollbar {
+  display: none;
+}
+.card {
+  flex: 0 0 100%;       /* full width per card */
+  max-width: 600px;     /* optional: control max width */
+  min-width: 300px;     /* optional: maintain min width */
+  scroll-snap-align: center; /* center the active card */
+  border-radius: 5px;
+  // box-shadow: 10px 5px 20px grey;
+  background-color: $background-light;
+  color: $headline-light;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1rem;
+  padding: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.02);
+}
+
+/* Arrow Buttons */
+.arrowLeft, .arrowRight {
+  background-color: $button-default;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  z-index: 10;
+  transition: all 0.3s;
+}
+
+.arrowLeft:hover, .arrowRight:hover {
+  background-color: $button-hover-other;
+}
+
+.arrowLeft { margin-right: 0.5rem; }
+.arrowRight { margin-left: 0.5rem; }
+
+
+
+
+
+/*Contact Section*/
+.contactSect .container {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  padding: 15vh 10vw 15vh 10vw;
+}
+.contactSect .contactTitle h3 {
+  font-size: calc(17px + 1vw);
+  padding: 0 0 0.75rem 0;
+  color: $headline-other;
+}
+.contactSect .contactTitle h1 {
+  font-size: calc(20px + 1vw);
+  padding: 0 0 1rem 0;
+}
+.contactSect .contactInfo {
+  display: flex;
+  flex-direction: row;
+  justify-content: start;
+  align-items: center;
+  column-gap: 5vh;
+}
+.contactSect .item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  column-gap: 5vh;
+}
+.contactSect .item i {
+  display: inline-block;
+  height: 40px;
+  width: 40px;
+  background-color: $button-default;
+  text-align: center;
+  line-height: 40px;
+  border-radius: 50%;
+  color: $background-light;
+}
+.contactSect .item a {
+  text-decoration: none;
+  color: $paragraph-light;
+}
+.contactSect .item h3 {
+  font-weight: 500;
+  color: $paragraph-light;
+}
+.contactSect .item h3:hover,
+.contactSect .item a:hover {
+  color: $button-hover-text-other;
+  cursor: pointer;
+}
+
+
+
